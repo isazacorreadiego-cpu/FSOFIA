@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta Menú — Cumpleaños Sofi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose-50: #fdf2f4;
+    --rose-100: #fce4e8;
+    --rose-200: #f9ccd4;
+    --rose-300: #f4a3b3;
+    --rose-400: #ec7a91;
+    --rose-500: #d4506e;
+    --rose-600: #b83a5a;
+    --rose-700: #9a2d4a;
+    --rose-800: #6b2038;
+    --cream: #fef9f6;
+    --warm-gray: #8a7e7a;
+    --dark: #3d2b2b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Marble-like background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(244,163,179,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(236,122,145,0.1) 0%, transparent 40%),
+      radial-gradient(ellipse at 60% 80%, rgba(212,80,110,0.08) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 48px 20px 36px;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--rose-300);
+  }
+
+  .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: var(--rose-600);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    font-style: italic;
+  }
+
+  .brand-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  .header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-top: 28px;
+    letter-spacing: 0.02em;
+  }
+
+  .header p {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    margin-top: 10px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* Guest info */
+  .guest-info {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .input-field {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--rose-200);
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.92rem;
+    background: white;
+    color: var(--dark);
+    transition: all 0.3s ease;
+    outline: none;
+  }
+
+  .input-field:focus {
+    border-color: var(--rose-400);
+    box-shadow: 0 0 0 3px rgba(236,122,145,0.12);
+  }
+
+  .input-field::placeholder {
+    color: #c4b5b0;
+  }
+
+  /* Sections */
+  .section {
+    margin-top: 40px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--rose-700);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .section-line {
+    width: 40px;
+    height: 1px;
+    background: var(--rose-300);
+    margin: 0 auto 20px;
+  }
+
+  /* Menu items */
+  .menu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    margin-bottom: 8px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 1.5px solid transparent;
+    background: rgba(255,255,255,0.5);
+  }
+
+  .menu-item:hover {
+    background: rgba(255,255,255,0.85);
+    border-color: var(--rose-200);
+  }
+
+  .menu-item.selected {
+    background: white;
+    border-color: var(--rose-400);
+    box-shadow: 0 2px 16px rgba(184,58,90,0.08);
+  }
+
+  .menu-item input[type="checkbox"] {
+    display: none;
+  }
+
+  .custom-check {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--rose-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    margin-top: 2px;
+  }
+
+  .menu-item.selected .custom-check {
+    background: var(--rose-500);
+    border-color: var(--rose-500);
+  }
+
+  .custom-check svg {
+    width: 13px;
+    height: 13px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s ease;
+  }
+
+  .menu-item.selected .custom-check svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .item-info {
+    flex: 1;
+  }
+
+  .item-name {
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+
+  .item-desc {
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+    margin-top: 3px;
+    line-height: 1.45;
+    font-weight: 300;
+  }
+
+  .item-price {
+    flex-shrink: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--rose-600);
+    margin-top: 2px;
+  }
+
+  /* Dietary note */
+  .note-field {
+    margin-top: 36px;
+  }
+
+  .note-label {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  textarea.input-field {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  /* Submit buttons */
+  .submit-section {
+    margin-top: 44px;
+    text-align: center;
+  }
+
+  .submit-section p {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    margin-bottom: 18px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .btn-whatsapp {
+    background: #25D366;
+    color: white;
+  }
+
+  .btn-whatsapp:hover {
+    background: #1fb855;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+  }
+
+  .btn-email {
+    background: var(--rose-500);
+    color: white;
+  }
+
+  .btn-email:hover {
+    background: var(--rose-600);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212,80,110,0.3);
+  }
+
+  .btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Config section */
+  .config-section {
+    margin-top: 48px;
+    padding: 24px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 16px;
+    border: 1px dashed var(--rose-200);
+  }
+
+  .config-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--rose-700);
+    margin-bottom: 6px;
+  }
+
+  .config-desc {
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .config-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .config-row .input-field {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rose-100);
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--rose-400);
+  }
+
+  .footer p {
+    font-size: 0.72rem;
+    color: #c4b5b0;
+    margin-top: 4px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .brand { font-size: 2.4rem; }
+    .section-title { font-size: 1.3rem; }
+    .btn-group { flex-direction: column; align-items: center; }
+    .btn { width: 100%; justify-content: center; }
+    .config-row { flex-direction: column; }
+  }
+
+  /* Diamond ornament */
+  .diamond {
+    width: 8px; height: 8px;
+    background: var(--rose-300);
+    transform: rotate(45deg);
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="brand">Cumpleaños Sofi</div>
+    <div class="brand-sub"></div>
+    <h2>¿Qué te gustaría pedir?</h2>
+    <p>Selecciona lo que te gustaría comer y beber en la celebración. ¡Tu elección nos ayuda a preparar todo!</p>
+  </div>
+
+  <!-- Config: phone/email del organizador -->
+  <div class="config-section" style="display:none;">
+    <div class="config-title">Configuración del organizador</div>
+    <div class="config-desc">Ingresa tu número de WhatsApp y/o correo para recibir las respuestas de los invitados. Luego comparte el enlace de esta página con ellos.</div>
+    <div class="config-row">
+      <input type="text" class="input-field" id="orgPhone" placeholder="Tu WhatsApp (ej: 573001234567)" value="18649669296" />
+      <input type="email" class="input-field" id="orgEmail" placeholder="Tu correo electrónico" value="isazacorreadiego@gmail.com" />
+    </div>
+  </div>
+
+  <!-- Guest info -->
+  <div class="guest-info">
+    <input type="text" class="input-field" id="guestName" placeholder="Tu nombre" />
+  </div>
+
+  <!-- ENTRADAS -->
+  <div class="section" style="display:none; animation-delay: 0.1s">
+    <div class="section-title">Entradas</div>
+    <div class="section-line"></div>
+    <div class="menu-list" id="entradas"></div>
+  </div>
+
+  <!-- BRUNCH -->
+  <div class="section" style="display:none; animation-delay: 0.15s">
+    <div class="section-title">Brunch</div>
+    <div class="section-line"></div>
+    <div class="menu-list" id="brunch"></div>
+  </div>
+
+  <!-- PLATOS FUERTES -->
+  <div class="section" style="animation-delay: 0.2s">
+    <div class="section-title">Platos Fuertes</div>
+    <div class="section-line"></div>
+    <div class="menu-list" id="fuertes"></div>
+  </div>
+
+  <!-- POSTRES -->
+  <div class="section" style="display:none; animation-delay: 0.25s">
+    <div class="section-title">Postres</div>
+    <div class="section-line"></div>
+    <div class="menu-list" id="postres"></div>
+  </div>
+
+  <!-- BEBIDAS FRÍAS -->
+  <div class="section" style="animation-delay: 0.3s">
+    <div class="section-title">Bebidas Frías</div>
+    <div class="section-line"></div>
+    <div class="menu-list" id="frias"></div>
+  </div>
+
+  <!-- BEBIDAS CALIENTES -->
+  <div class="section" style="display:none; animation-delay: 0.35s">
+    <div class="section-title">Bebidas Calientes</div>
+    <div class="section-line"></div>
+    <div class="menu-list" id="calientes"></div>
+  </div>
+
+  <!-- CERVEZAS -->
+  <div class="section" style="display:none; animation-delay: 0.4s">
+    <div class="section-title">Cervezas</div>
+    <div class="section-line"></div>
+    <div class="menu-list" id="cervezas"></div>
+  </div>
+
+  <!-- VINOS Y MÁS -->
+  <div class="section" style="display:none; animation-delay: 0.45s">
+    <div class="section-title">Vinos y Más</div>
+    <div class="section-line"></div>
+    <div class="menu-list" id="vinos"></div>
+  </div>
+
+  <!-- Notas -->
+  <div class="note-field">
+    <div class="note-label">¿Alguna restricción alimentaria o comentario?</div>
+    <textarea class="input-field" id="notes" placeholder="Ej: Soy alérgico al maní, vegetariano, sin gluten..."></textarea>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-section">
+    <div class="diamond" style="margin-bottom: 20px"></div>
+    <p>Envía tu selección al organizador</p>
+    <div class="btn-group">
+      <button class="btn btn-whatsapp" onclick="sendWhatsApp()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar por WhatsApp
+      </button>
+      <button class="btn btn-email" onclick="sendEmail()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Enviar por Correo
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">Cumpleaños Sofi</div>
+    <p></p>
+  </div>
+</div>
+
+<script>
+const menuData = {
+  entradas: [
+    { name: "Champiñones Rellenos x4", desc: "Champiñones rellenos de queso de búfalo con reducción de balsámico.", price: "$17K" },
+    { name: "Carpaccio", desc: "Finos cortes de solomito con alcaparras fritas, mézclum, mayonesa de trufa y parmesano.", price: "$27K" },
+    { name: "Nachos", desc: "Nachos con pico de gallo, fríjol, guacamole y sour cream.", price: "$30K" },
+    { name: "Tartaletas de Pollo", desc: "Canasta rellena de pollo en salsa de queso.", price: "$23K" },
+    { name: "Tartaletas de Desmechada", desc: "Canasta rellena de carne desmechada en salsa de pimentón dulce y aguacate.", price: "$26K" },
+    { name: "Quesadillas de Arequipe", desc: "Tortilla rellena de arequipe y queso.", price: "$18K" },
+  ],
+  brunch: [
+    { name: "Tostadas de Carne Desmechada", desc: "Pan de masa madre con carne desmechada, aguacate, salsa de pimentón dulce y balsámico.", price: "$40K" },
+    { name: "Tostadas de Jamón Serrano", desc: "Pan de masa madre con jamón serrano, guacamole, queso mozzarella de búfala y balsámico.", price: "$30K" },
+    { name: "Huevos Benedictos con Jamón", desc: "Huevos pochados sobre pan brioche, con jamón y salsa holandesa.", price: "$30K" },
+    { name: "Yoghurt, Granola y Frutas", desc: "Yogur griego, granola y frutas de temporada.", price: "$25K" },
+    { name: "Tostadas de Pollo", desc: "Pan de masa madre con pollo en salsa de queso, tocineta, parmesano y balsámico.", price: "$38K" },
+    { name: "Huevos Benedictos con Tocineta y Espinaca", desc: "Huevos pochados sobre pan brioche, con tocineta, salsa holandesa y espinaca.", price: "$31K" },
+    { name: "Club Sándwich", desc: "Pan rústico, jamón, queso mozzarella de búfala, tomate, lechuga y tocineta.", price: "$30K" },
+    { name: "Tostadas Francesas con Banano", desc: "Pan brioche con rodajas de banano, arequipe y helado.", price: "$36K" },
+    { name: "Tostadas Fiorella", desc: "Tostadas con guacamole, tocineta y huevo.", price: "$30K" },
+    { name: "Tostadas Francesas", desc: "Tostadas de pan brioche con sirope y frutas.", price: "$29K" },
+    { name: "Tostadas Francesas Clásicas", desc: "Pan brioche con fruta, huevo y tocineta.", price: "$36K" },
+    { name: "Waffle con Huevo y Tocineta", desc: "Wafles de sal con huevo, aguacate y tocineta.", price: "$30K" },
+    { name: "Club Sándwich de Desmechada", desc: "Pan rústico, jamón, queso mozzarella de búfala, tomate, lechuga, tocineta y desmechada.", price: "$40K" },
+    { name: "Omelette", desc: "Clásico omelette con tostada francesa, jamón y queso fundido.", price: "$36K" },
+  ],
+  fuertes: [
+    { name: "Costilla de Res", desc: "Costilla de res de larga cocción con puré de papa y vegetales.", price: "$50K" },
+    { name: "Pollo Tocineta", desc: "Pollo envuelto en tocineta con puré de papa, mézclum y salsa de maracuyá.", price: "$42K" },
+    { name: "Crepe de Pollo y Champiñones", desc: "Crepe con pollo y champiñones con balsámico.", price: "$40K" },
+    { name: "Pollo Deluxe", desc: "Pollo apanado relleno de champiñones con puré de papa, salsa de uchuva y mézclum.", price: "$42K" },
+    { name: "Crepes Solomito al Vino", desc: "Crepe de solomito en salsa de vino con mézclum.", price: "$40K" },
+    { name: "Crepe Vegetariano", desc: "Crepe con zucchini, champiñones, zanahoria, pimentón, cebolla, pesto y mozzarella de búfala.", price: "$40K" },
+    { name: "Ensalada César", desc: "Aguacate, aderezo césar, crutones, mézclum y pollo.", price: "$30K" },
+    { name: "Tacos de Res o de Pollo", desc: "Tortilla de maíz, pico de gallo, guacamole, mozzarella de búfala y salsa de la casa.", price: "$33K" },
+    { name: "Pizza Keto de Vegetales", desc: "Masa a base de pollo, vegetales salteados y balsámico.", price: "$45K" },
+    { name: "Pizza Keto de Serrano", desc: "Aceitunas, jamón serrano, dátiles, almendras salteadas, queso de búfala y balsámico.", price: "$49K" },
+    { name: "Causa de Pollo", desc: "Puré de papa, trozos de pollo, aguacate fresco y salsa de la casa.", price: "$38K" },
+    { name: "Causa de Res", desc: "Puré de papa, trozos de carne de res, aguacate fresco y salsa de la casa.", price: "$40K" },
+  ],
+  postres: [
+    { name: "Frutos Rojos y Yogurt Griego", desc: "Waffle o crepe — tú eliges.", price: "$16K" },
+    { name: "Fresa, Kiwi, Mango y Arándanos", desc: "Waffle o crepe — tú eliges.", price: "$16K" },
+    { name: "Banano Nutella", desc: "Waffle o crepe — tú eliges.", price: "$15K" },
+    { name: "Yogurt Griego y Arequipe", desc: "Waffle o crepe — tú eliges.", price: "$16K" },
+    { name: "Helado Saludable", desc: "", price: "$11K" },
+  ],
+  frias: [
+    { name: "Hatsu", desc: "", price: "$8K" },
+    { name: "Sodas Saborizadas", desc: "Frutos rojos, frutos amarillos, sandía, lyche, menta maracuyá, limón cardamomo o tamarindo.", price: "$15K" },
+    { name: "Limonada de Coco y Cereza", desc: "", price: "$15K" },
+    { name: "Jugos Naturales", desc: "", price: "$15K" },
+    { name: "Batidos", desc: "Mango maracuyá, mandarina fresa banano o guanábana.", price: "$15K" },
+    { name: "Té Chai (frío o caliente)", desc: "", price: "$18K" },
+    { name: "Café de Verano", desc: "", price: "$15K" },
+    { name: "Mimosas", desc: "Tradicional, tamarindo uchuva, frutos rojos o kiwi limón hierbabuena.", price: "$20K" },
+  ],
+  calientes: [
+    { name: "Americano", desc: "", price: "$4K" },
+    { name: "Espresso", desc: "", price: "$4.5K" },
+    { name: "Aromática", desc: "", price: "$5.9K" },
+    { name: "Mocaccino", desc: "", price: "$6.5K" },
+    { name: "Capuchino", desc: "", price: "$8K" },
+    { name: "Capuchino Vainilla", desc: "", price: "$8K" },
+    { name: "Milo", desc: "", price: "$10K" },
+    { name: "Chocolate", desc: "", price: "$9.5K" },
+    { name: "Chocolate Marshmallow", desc: "", price: "$10K" },
+  ],
+  cervezas: [
+    { name: "Cerveza Reds", desc: "", price: "$9K" },
+    { name: "Cerveza Águila Light", desc: "", price: "$9.5K" },
+    { name: "Cerveza Pilsen", desc: "", price: "$8K" },
+    { name: "Cerveza Corona", desc: "", price: "$10K" },
+    { name: "Cerveza Club Colombia", desc: "", price: "$10K" },
+    { name: "Heineken", desc: "", price: "$16K" },
+    { name: "Costeñita", desc: "", price: "$6K" },
+  ],
+  vinos: [
+    { name: "Copa de Vino Caliente", desc: "", price: "$25K" },
+    { name: "Sangrías (Tinto o Rosado)", desc: "", price: "$80K" },
+    { name: "Tinto de Verano", desc: "", price: "$25K" },
+    { name: "Copa de Sangría", desc: "", price: "$25K" },
+    { name: "Torre de Refajo (4 personas)", desc: "", price: "$10K" },
+    { name: "Torre de Mimosas (4 personas)", desc: "", price: "$68K" },
+    { name: "Torre de Sangría (4 personas)", desc: "", price: "$80K" },
+    { name: "JP Chenet", desc: "", price: "$26K" },
+    { name: "Ginger Beer", desc: "", price: "$16K" },
+    { name: "Agua Tónica", desc: "", price: "$9K" },
+  ]
+};
+
+// Render menu items
+function renderMenu() {
+  Object.keys(menuData).forEach(section => {
+    const container = document.getElementById(section);
+    if (!container) return;
+    menuData[section].forEach((item, i) => {
+      const id = `${section}_${i}`;
+      const div = document.createElement('div');
+      div.className = 'menu-item';
+      div.onclick = () => toggleItem(div, id);
+      div.innerHTML = `
+        <input type="checkbox" id="${id}" value="${item.name}">
+        <div class="custom-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="item-info">
+          <div class="item-name">${item.name}</div>
+          ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  });
+}
+
+function toggleItem(div, id) {
+  const cb = document.getElementById(id);
+  cb.checked = !cb.checked;
+  div.classList.toggle('selected', cb.checked);
+}
+
+function getSelectedItems() {
+  const items = [];
+  document.querySelectorAll('.menu-item input[type="checkbox"]:checked').forEach(cb => {
+    items.push(cb.value);
+  });
+  return items;
+}
+
+function buildMessage() {
+  const name = document.getElementById('guestName').value.trim() || 'Invitado';
+  const notes = document.getElementById('notes').value.trim();
+  const items = getSelectedItems();
+
+  if (items.length === 0) {
+    alert('Por favor selecciona al menos un plato o bebida.');
+    return null;
+  }
+
+  let msg = `🎂 *Pedido para el Cumpleaños de Sofi*\n\n`;
+  msg += `👤 *Nombre:* ${name}\n\n`;
+  msg += `📋 *Selección:*\n`;
+  items.forEach(item => {
+    msg += `  • ${item}\n`;
+  });
+  if (notes) {
+    msg += `\n📝 *Notas:* ${notes}\n`;
+  }
+  return msg;
+}
+
+function sendWhatsApp() {
+  const phone = document.getElementById('orgPhone').value.trim().replace(/\D/g, '');
+  if (!phone) {
+    alert('Por favor ingresa el número de WhatsApp del organizador en la sección de configuración.');
+    return;
+  }
+  const msg = buildMessage();
+  if (!msg) return;
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+function sendEmail() {
+  const email = document.getElementById('orgEmail').value.trim();
+  if (!email) {
+    alert('Por favor ingresa el correo del organizador en la sección de configuración.');
+    return;
+  }
+  const msg = buildMessage();
+  if (!msg) return;
+  const name = document.getElementById('guestName').value.trim() || 'Invitado';
+  const subject = `Pedido Cumpleaños Sofi - ${name}`;
+  const body = msg.replace(/\*/g, '');
+  const url = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = url;
+}
+
+renderMenu();
+</script>
+
+</body>
+</html>
